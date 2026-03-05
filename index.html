@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ガチャゲーム</title>
+
+<style>
+body{
+    font-family:sans-serif;
+    text-align:center;
+    background:linear-gradient(#1e3c72,#2a5298);
+    color:white;
+}
+
+h1{
+    margin-top:40px;
+}
+
+#gachaButton{
+    margin-top:30px;
+    padding:15px 40px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    background:gold;
+    cursor:pointer;
+}
+
+#gachaButton:hover{
+    background:orange;
+}
+
+#gachaButton:disabled{
+    background:gray;
+    cursor:not-allowed;
+}
+
+#result{
+    margin-top:40px;
+    font-size:28px;
+    min-height:80px;
+}
+
+.card{
+    margin:20px auto;
+    width:200px;
+    padding:20px;
+    border-radius:15px;
+    background:white;
+    color:black;
+    box-shadow:0 0 20px rgba(0,0,0,0.5);
+    animation:appear 0.5s;
+}
+
+.legend{
+    box-shadow:0 0 40px gold;
+    animation:flash 1s infinite alternate;
+}
+
+@keyframes appear{
+    from{
+        transform:scale(0);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+@keyframes flash{
+    from{box-shadow:0 0 20px gold;}
+    to{box-shadow:0 0 60px gold;}
+}
+
+.star1{color:gray;}
+.star2{color:blue;}
+.star3{color:gold;}
+</style>
+</head>
+
+<body>
+
+<h1>ガチャゲーム</h1>
+
+<button id="gachaButton">ガチャを引く</button>
+
+<div id="result"></div>
+
+<script>
+
+const button = document.getElementById("gachaButton");
+const result = document.getElementById("result");
+
+const characters = [
+{name:"スライム", rarity:1},
+{name:"ゴブリン", rarity:1},
+{name:"騎士", rarity:2},
+{name:"魔法使い", rarity:2},
+{name:"ドラゴン", rarity:3},
+{name:"伝説の勇者", rarity:3}
+];
+
+function pullGacha(){
+
+    button.disabled = true;
+    result.innerHTML="ガチャ中...";
+
+    setTimeout(()=>{
+
+        let rand = Math.random();
+        let rarity;
+
+        if(rand < 0.6){
+            rarity = 1;
+        }else if(rand < 0.9){
+            rarity = 2;
+        }else{
+            rarity = 3;
+        }
+
+        const pool = characters.filter(c=>c.rarity===rarity);
+        const char = pool[Math.floor(Math.random()*pool.length)];
+
+        let stars = "⭐".repeat(rarity);
+
+        let legendClass = rarity === 3 ? "legend" : "";
+
+        result.innerHTML = `
+        <div class="card star${rarity} ${legendClass}">
+            <div>${stars}</div>
+            <h2>${char.name}</h2>
+        </div>
+        `;
+
+        button.disabled = false;
+
+    },1000);
+}
+
+button.onclick = pullGacha;
+
+</script>
+
+</body>
+</html>
